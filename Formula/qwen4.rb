@@ -13,8 +13,8 @@
 class Qwen4 < Formula
   desc "Run Qwen4-35B-A3B locally on Apple Silicon with TurboQuant+ engine"
   homepage "https://github.com/alicangnll/qwen4-mac"
-  url "https://github.com/alicangnll/qwen4-mac/archive/refs/tags/v1.2.2.tar.gz"
-  sha256 "5c37a34b36833fbdea87416be7b86f43e1c52153cadc08947d3340211e393663"
+  url "https://github.com/alicangnll/qwen4-mac/archive/refs/tags/v1.2.3.tar.gz"
+  sha256 "ebf8ef4abcb05e9eca390c31c7dec378c8597be7016e5bd1f7d2e16678a725a5"
   license "MIT"
   head "https://github.com/alicangnll/qwen4-mac.git", branch: "main"
 
@@ -46,6 +46,6 @@ class Qwen4 < Formula
 
   test do
     # `qwen4 version` should work without network or models.
-    assert_match(/qwen4|1\.2\.2/, shell_output("#{bin}/qwen4 version 2>&1 || #{bin}/qwen4 --version 2>&1 || true"))
+    assert_match(/qwen4|1\.2\.3/, shell_output("#{bin}/qwen4 version 2>&1 || #{bin}/qwen4 --version 2>&1 || true"))
   end
 end
