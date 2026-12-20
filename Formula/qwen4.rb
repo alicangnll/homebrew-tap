@@ -13,8 +13,8 @@
 class Qwen4 < Formula
   desc "Run Qwen4-35B-A3B locally on Apple Silicon with TurboQuant+ engine"
   homepage "https://github.com/alicangnll/qwen4-mac"
-  url "https://github.com/alicangnll/qwen4-mac/archive/refs/tags/v1.2.3.tar.gz"
-  sha256 "ebf8ef4abcb05e9eca390c31c7dec378c8597be7016e5bd1f7d2e16678a725a5"
+  url "https://github.com/alicangnll/qwen4-mac/archive/refs/tags/v1.2.6.tar.gz"
+  sha256 "9566532d22692159759244b9d7a9570556952987b70901ac8f2aba75234b5562"
   license "MIT"
   head "https://github.com/alicangnll/qwen4-mac.git", branch: "main"
 
@@ -32,6 +32,7 @@ class Qwen4 < Formula
   def install
     bin.install "qwen4"
     # Companion uninstaller for convenience (interactive, asks before deleting models).
+    (libexec/"qwen4-mac").install "install.sh" if (buildpath/"install.sh").exist?
     (libexec/"qwen4-mac").install "uninstall.sh" if (buildpath/"uninstall.sh").exist?
     ln_sf libexec/"qwen4-mac/uninstall.sh", bin/"qwen4-uninstall"
   end
@@ -46,6 +47,6 @@ class Qwen4 < Formula
 
   test do
     # `qwen4 version` should work without network or models.
-    assert_match(/qwen4|1\.2\.3/, shell_output("#{bin}/qwen4 version 2>&1 || #{bin}/qwen4 --version 2>&1 || true"))
+    assert_match(/qwen4|1\.2\.6/, shell_output("#{bin}/qwen4 version 2>&1 || #{bin}/qwen4 --version 2>&1 || true"))
   end
 end
