@@ -13,8 +13,8 @@
 class Qwen4 < Formula
   desc "Run Qwen4-35B-A3B locally on Apple Silicon with TurboQuant+ engine"
   homepage "https://github.com/alicangnll/qwen4-mac"
-  url "https://github.com/alicangnll/qwen4-mac/archive/refs/tags/v1.2.6.tar.gz"
-  sha256 "9566532d22692159759244b9d7a9570556952987b70901ac8f2aba75234b5562"
+  url "https://github.com/alicangnll/qwen4-mac/archive/refs/tags/v1.2.9.tar.gz"
+  sha256 "0d71c48dd69b0ed0d1dc3a1a312e1e9362e9350bb04bb289066dc715cdb81287"
   license "MIT"
   head "https://github.com/alicangnll/qwen4-mac.git", branch: "main"
 
